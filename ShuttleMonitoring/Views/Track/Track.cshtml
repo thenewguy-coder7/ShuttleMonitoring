@@ -1,0 +1,171 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shuttle Tracking | Shuttle Monitoring System</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-sA+e2tfj0a3pA+b5T9Xgl+VKsUShDqZ3GkqZ1zLxj1k="
+          crossorigin="" />
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+            color: #222;
+        }
+
+        header {
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 1.6em;
+            }
+
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 95%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .info-panel {
+            margin: 20px auto;
+            max-width: 90%;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+            .info-panel h3 {
+                color: #004080;
+                margin-top: 0;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #004080;
+            color: white;
+        }
+
+        .status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .moving {
+            background-color: #28a745;
+        }
+
+        .stopped {
+            background-color: #dc3545;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛰️ Shuttle Tracking Dashboard</h1>
+        <p>Real-time tracking of active shuttles</p>
+    </header>
+
+    <div id="map"></div>
+
+    <div class="info-panel">
+        <h3>Active Shuttle List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Shuttle ID</th>
+                    <th>Driver</th>
+                    <th>Route</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="shuttleTable"></tbody>
+        </table>
+    </div>
+
+    <div class="footer">© 2025 Shuttle Monitoring System</div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-o9N1jEoP4bZl+3K5w1Q8mFndQEdZYjV+4SM8YwPp3uM="
+            crossorigin=""></script>
+
+    <script>
+        // Simulated shuttle data
+        const shuttles = [
+          { id: "0001526", driver: "Kwame", route: "KSB/Brunei", lat: 5.650, lon: -0.200, status: "Moving" },
+          { id: "0011237", driver: "Akua", route: "Comm/KSB", lat: 5.652, lon: -0.205, status: "Moving" },
+          { id: "0011527", driver: "Kwasi", route: "CCB/Gaza", lat: 5.654, lon: -0.210, status: "Stopped" }
+        ];
+
+        // Initialize map
+        const map = L.map('map').setView([5.650, -0.200], 14);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Add shuttle markers
+        shuttles.forEach(shuttle => {
+          const marker = L.marker([shuttle.lat, shuttle.lon]).addTo(map);
+          marker.bindPopup(`
+            <b>${shuttle.id}</b><br>
+            Driver: ${shuttle.driver}<br>
+            Route: ${shuttle.route}<br>
+            Status: <span style="color:${shuttle.status === "Moving" ? "green" : "red"}">${shuttle.status}</span>
+          `);
+        });
+
+        // Populate table
+        const tableBody = document.getElementById("shuttleTable");
+        shuttles.forEach(s => {
+          const row = document.createElement("tr");
+          const statusClass = s.status === "Moving" ? "moving" : "stopped";
+          row.innerHTML = `
+            <td>${s.id}</td>
+            <td>${s.driver}</td>
+            <td>${s.route}</td>
+            <td><span class="status ${statusClass}">${s.status}</span></td>
+          `;
+          tableBody.appendChild(row);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace ShuttleMonitoring.Models.Data.ShuttleProjectContext;
+
+public partial class Route
+{
+    public int RouteId { get; set; }
+
+    public string RouteName { get; set; }
+
+    public string StartPoint { get; set; }
+
+    public string EndPoint { get; set; }
+
+    public virtual ICollection<Trip> Trips { get; set; } = new List<Trip>();
+}

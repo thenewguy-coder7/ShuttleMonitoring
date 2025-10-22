@@ -1,0 +1,40 @@
+﻿@model ShuttleMonitoring.Models.ViewModels.Accounts.LoginViewModel
+@{
+    Layout = "_SignInLayout";
+}
+
+<h2>🚍 Shuttle Monitoring System</h2>
+<form asp-action="Index" asp-controller="Account" method="post">
+
+
+   @*  <div class="form-group">
+        <label for="role">Select Role:</label>
+        <select id="role" required>
+            <option value="">-- Choose Role --</option>
+            <option value="driver">Driver</option>
+            <option value="student">Student</option>
+        </select>
+    </div> *@
+
+    <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" asp-for="UserName" id="username" placeholder="Enter username" required />
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" asp-for="Password" id="password" placeholder="Enter password" required />
+    </div>
+
+    <button type="submit" class="login-btn">Login</button>
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <p class="error">@ViewBag.ErrorMessage</p>
+    }
+
+    <a href="/Account/Register">Don't have an account? Register</a>
+    @* <p id="errorMsg" class="error"></p> *@
+
+</form>
+
+<footer>© @DateTime.Now.Year Shuttle Monitoring System</footer>

@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"] - MyApp</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Home</a> |
+            <a asp-controller="Account" asp-action="Login">Login</a> |
+            <a asp-controller="Track" asp-action="Index">Track</a> |
+            <a asp-controller="Admin" asp-action="Index">Admin</a> |
+            <a asp-controller="Home" asp-action="Routes">Routes</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>

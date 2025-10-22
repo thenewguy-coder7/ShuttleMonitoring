@@ -1,0 +1,395 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <header>
+        <nav style="background:#004080; padding:10px; text-align:center;">
+            <a href="index.html" style="color:white; margin:0 15px; text-decoration:none;">Home</a>
+            <a href="routes.html" style="color:white; margin:0 15px; text-decoration:none;">Routes</a>
+            <a href="track.html" style="color:white; margin:0 15px; text-decoration:none;">Track</a>
+            <a href="admin.html" style="color:white; margin:0 15px; text-decoration:none;">Admin</a>
+            <a href="login.html" style="color:white; margin:0 15px; text-decoration:none;">Login</a>
+        </nav>
+    </header>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shuttle Monitoring — Dashboard</title>
+    <meta name="description" content="Shuttle Monitoring System — homepage overview" />
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #0ea5a4;
+            --danger: #ef4444;
+            --glass: rgba(255,255,255,0.7);
+            --shadow: 0 6px 18px rgba(16,24,40,0.06);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg,#eef2f7 0%, var(--bg) 100%);
+            color: #0f172a
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 28px auto;
+            padding: 20px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .brand {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg,var(--accent),#60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0
+        }
+
+        p.lead {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* Top controls */
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .input, .select {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #e6e9ef;
+            background: var(--card);
+            min-width: 180px
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--accent);
+            color: white;
+            cursor: pointer
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 18px;
+            margin-top: 18px
+        }
+
+        .card {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: var(--shadow)
+        }
+
+        /* Overview cards */
+        .overview {
+            display: flex;
+            gap: 12px
+        }
+
+            .overview .stat {
+                flex: 1;
+                padding: 14px;
+                border-radius: 10px;
+                background: linear-gradient(180deg,#fff,#fafcff);
+                box-shadow: 0 4px 12px rgba(2,6,23,0.04)
+            }
+
+        .stat h3 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .stat p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* Active trips table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px
+        }
+
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9
+        }
+
+        th {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        /* Right column */
+        .map {
+            height: 320px;
+            border-radius: 8px;
+            background: linear-gradient(180deg,#eef8f7,#f7fbff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .list {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .driver {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--glass);
+            border: 1px solid rgba(10,20,30,0.02)
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #e6eef0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #0f172a
+        }
+
+        /* small screens */
+        media (max-width:880px) {
+            .grid
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        .map {
+            height: 240px
+        }
+
+        }
+
+        footer {
+            margin-top: 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div>
+                    <h1>🚍Shuttle Monitoring</h1>
+                    <p class="lead">Real-time overview of shuttles and trips</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <input id="search" class="input" placeholder="Search by plate, route, driver..." />
+                <select id="filterStatus" class="select">
+                    <option value="">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Completed">Inactive</option>
+                </select>
+                <button class="btn" id="refreshBtn">Refresh</button>
+            </div>
+        </header>
+
+        <main class="grid">
+            <section>
+                <div class="card">
+                    <div class="overview" style="margin-bottom:12px">
+                        <div class="stat">
+                            <h3 id="totalShuttles">--</h3>
+                            <p>Total Shuttles</p>
+                        </div>
+                        <div class="stat">
+                            <h3 id="activeTrips">--</h3>
+                            <p>Active Trips</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin:0 0 8px 0">Active / Upcoming Trips</h3>
+                    <div style="overflow:auto;max-height:420px">
+                        <table aria-describedby="Active trips table">
+                            <thead>
+                                <tr>
+                                    <th>Trip</th>
+                                    <th>Shuttle</th>
+                                    <th>Driver</th>
+                                    <th>Route</th>
+                                    <th>Departure</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tripsTbody">
+                                <!-- rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <aside>
+                    <div class="card">
+                        <h3 style="margin:0 0 8px 0">Map / Live View</h3>
+                        <div class="map" id="map">Map placeholder — integrate Leaflet/Google Maps in production</div>
+
+                        <div class="list">
+                            <h4 style="margin:8px 0 0 0">Drivers on Duty</h4>
+                            <div id="driversList">
+                                <!-- injected -->
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+        </main>
+
+        <footer>
+            ©2025 Shuttle Monitoring System
+        </footer>
+    </div>
+
+    <script>
+        // Sample dataset — replace with server/API calls in production
+        const sampleShuttles = [
+          { shuttleId:1, plate:'GH-0214-17', capacity:25, status:'Active' },
+          { shuttleId:2, plate:'AB-2102-22', capacity:20, status:'Active' },
+          { shuttleId:3, plate:'AI-2124-20', capacity:30, status:'Inactive' }
+        ];
+
+        const sampleDrivers = [
+          { driverId:1, name:'Kwame', contact:'+233 24 342 1151', onDuty:true },
+          { driverId:2, name:'Akua', contact:'+233 50 712 1879', onDuty:true },
+          { driverId:3, name:'Kwasi', contact:'+233 20 912 1712', onDuty:true }
+        ];
+
+        const sampleTrips = [
+          { tripId:101, shuttleId:1, shuttlePlate:'GH-0214-17', driver:'Kwame', route:'KSB → Brunei', departure:'10:22', status:'Active' },
+          { tripId:102, shuttleId:2, shuttlePlate:'AB-2102-22', driver:'Akua', route:'Commercial → KSB', departure:'02:00', status:'Active' },
+          { tripId:103, shuttleId:3, shuttlePlate:'AI-2124-20', driver:'Kwasi', route:'CCB → Gaza', departure:'11:00', status:'Inactive' }
+        ];
+
+        // Helpers
+        const $ = id => document.getElementById(id);
+
+        function renderOverview(){
+          $('totalShuttles').textContent = sampleShuttles.length;
+          $('activeTrips').textContent = sampleTrips.filter(t => t.status === 'Active').length;
+        }
+
+        function renderTrips(filterText = '', statusFilter = ''){
+          const tbody = $('tripsTbody'); tbody.innerHTML = '';
+          const rows = sampleTrips.filter(t => {
+            const q = filterText.trim().toLowerCase();
+            if(statusFilter && t.status !== statusFilter) return false;
+            if(!q) return true;
+            return (t.shuttlePlate+ ' ' + t.driver + ' ' + t.route).toLowerCase().includes(q);
+          });
+
+          if(rows.length === 0){
+            tbody.innerHTML = '<tr><td colspan="6" style="padding:18px;color:var(--muted)">No trips match your search.</td></tr>';
+            return;
+          }
+
+          for(const r of rows){
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>#${r.tripId}</td>
+              <td>${r.shuttlePlate}</td>
+              <td>${r.driver}</td>
+              <td>${r.route}</td>
+              <td>${r.departure}</td>
+              <td>${r.status}</td>
+            `;
+            tbody.appendChild(tr);
+          }
+        }
+
+        function renderDrivers(){
+          const box = $('driversList'); box.innerHTML = '';
+          for(const d of sampleDrivers.filter(x => x.onDuty)){
+            const el = document.createElement('div'); el.className = 'driver';
+            el.innerHTML = `<div class="avatar">${d.name.split(' ').map(n=>n[0]).slice(0,2).join('')}</div>
+                            <div style="flex:1"><strong>${d.name}</strong><div style="color:var(--muted);font-size:13px">${d.contact}</div></div>
+                            <div style="font-size:13px;color:green">On Duty</div>`;
+            box.appendChild(el);
+          }
+        }
+
+        // Wire up controls
+        $('search').addEventListener('input', ()=> renderTrips($('search').value, $('filterStatus').value) );
+        $('filterStatus').addEventListener('change', ()=> renderTrips($('search').value, $('filterStatus').value) );
+        $('refreshBtn').addEventListener('click', ()=> { /* simulate refresh */ renderAll(); flash('Refreshed'); });
+
+        function flash(msg){
+          const el = document.createElement('div');
+          el.textContent = msg; el.style.position='fixed'; el.style.right='20px'; el.style.bottom='20px'; el.style.padding='10px 12px'; el.style.background='rgba(15,23,42,0.9)'; el.style.color='white'; el.style.borderRadius='8px'; el.style.boxShadow='0 8px 28px rgba(2,6,23,0.2)';
+          document.body.appendChild(el);
+          setTimeout(()=> el.style.opacity='0',1200);
+          setTimeout(()=> el.remove(),1700);
+        }
+
+        function renderAll(){
+          renderOverview(); renderTrips(); renderBookings(); renderDrivers();
+        }
+
+        // Initial render
+        renderAll();
+
+        // NOTE: In production, replace sample arrays with API calls, e.g.
+        // fetch('/api/trips').then(r=>r.json()).then(data=>{ sampleTrips = data; renderAll(); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Shuttle Monitoring System</title>
+    <style>
+        body {
+          margin: 0;
+          font-family: Arial, sans-serif;
+          background-color: #f4f6f8;
+        }
+        header {
+          background-color: #004080;
+          color: #fff;
+          padding: 15px 30px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .logo {
+          font-size: 1.4em;
+          font-weight: bold;
+        }
+        .logout {
+          background: #ff5c5c;
+          color: white;
+          border: none;
+          padding: 8px 12px;
+          border-radius: 6px;
+          cursor: pointer;
+        }
+        .dashboard {
+          display: grid;
+          grid-template-columns: 250px 1fr;
+          min-height: calc(100vh - 60px);
+        }
+        nav {
+          background-color: #00264d;
+          color: white;
+          padding: 20px;
+        }
+        nav ul {
+          list-style: none;
+          padding: 0;
+        }
+        nav li {
+          margin: 15px 0;
+        }
+        nav a {
+          color: white;
+          text-decoration: none;
+          font-weight: 500;
+        }
+        main {
+          padding: 30px;
+        }
+        .cards {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 20px;
+          margin-bottom: 30px;
+        }
+        .card {
+          background: white;
+          border-radius: 10px;
+          padding: 20px;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          text-align: center;
+        }
+        .card h3 {
+          margin: 0;
+          font-size: 1.2em;
+          color: #004080;
+        }
+        .card p {
+          font-size: 2em;
+          margin: 10px 0 0;
+          color: #222;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        th, td {
+          padding: 10px;
+          border: 1px solid #ccc;
+          text-align: left;
+        }
+        th {
+          background-color: #004080;
+          color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🚍 Shuttle Monitoring - Admin</div>
+        <button class="logout">Logout</button>
+    </header>
+
+    <div class="dashboard">
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Manage Shuttles</a></li>
+                <li><a href="#">Manage Drivers</a></li>
+                <li><a href="#">Manage Routes</a></li>
+                <li><a href="#">Trips</a></li>
+                <li><a href="#">Reports</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <h2>Admin Dashboard Overview</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Shuttles</h3>
+                    <p id="totalShuttles">3</p>
+                </div>
+                <div class="card">
+                    <h3>Active Trips</h3>
+                    <p id="activeTrips">3</p>
+                </div>
+                <div class="card">
+                    <h3>Drivers</h3>
+                    <p id="totalDrivers">3</p>
+                </div>
+                <div class="card">
+                    <h3>Routes</h3>
+                    <p id="totalRoutes">3</p>
+                </div>
+            </div>
+
+            <h3>Recent Shuttle Trips</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Trip ID</th>
+                        <th>Shuttle</th>
+                        <th>Driver</th>
+                        <th>Route</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tripTable">
+                    <tr>
+                        <td>21075</td>
+                        <td>Shuttle A</td>
+                        <td>Kwame</td>
+                        <td>KSB/Brunei</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>21172</td>
+                        <td>Shuttle B</td>
+                        <td>Akua</td>
+                        <td>Comm/KSB</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>21021</td>
+                        <td>Shuttle C</td>
+                        <td>Kwasi</td>
+                        <td>CCB/Gaza</td>
+                        <td>Inactive</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script>
+        // Simulated data update (example)
+        document.getElementById('totalShuttles').innerText = 3;
+        document.getElementById('activeTrips').innerText = 3;
+        document.getElementById('totalDrivers').innerText = 3;
+        document.getElementById('totalRoutes').innerText = 3;
+    </script>
+</body>
+</html>
